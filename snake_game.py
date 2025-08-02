@@ -1,6 +1,17 @@
 import turtle
 import time
 import random
+import winsound
+import threading
+
+def play_background_music():
+    while True:
+        winsound.Beep(440, 500)  # 播放一个简单的音效
+        time.sleep(0.5)
+
+# 在后台线程中播放音乐
+music_thread = threading.Thread(target=play_background_music, daemon=True)
+music_thread.start()
 
 # 设置窗口
 screen = turtle.Screen()
@@ -87,6 +98,8 @@ while True:
 
     # 检查是否撞到边界
     if head.xcor() > 290 or head.xcor() < -290 or head.ycor() > 290 or head.ycor() < -290:
+        # 播放游戏结束音效
+        winsound.Beep(200, 500)  # 低音调的音效表示游戏结束
         time.sleep(1)
         head.goto(0, 0)
         head.direction = "Stop"
@@ -103,6 +116,9 @@ while True:
 
     # 检查是否吃到食物
     if head.distance(food) < 20:
+        # 播放吃到食物的音效
+        winsound.Beep(880, 100)  # 更高音调的短暂音效
+        
         # 在随机位置生成新的食物
         x = random.randint(-280, 280)
         y = random.randint(-280, 280)
